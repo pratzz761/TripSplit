@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@fontsource/geist/latin-400.css";
+@import "@fontsource/geist/latin-500.css";
+@import "@fontsource/geist/latin-600.css";
+@import "@fontsource/geist-mono/latin-500.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+
+@theme {
+  --font-sans: "Geist", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", serif;
+}
+
+:root {
+  color-scheme: light;
+  --background: #F5F3EC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F8F7F2;
+  --surface-soft: #E5EBDD;
+  --border: #E5E2D8;
+  --text-primary: #292D27;
+  --text-secondary: #565D52;
+  --text-muted: #74796E;
+  --brand-primary: #6F8065;
+  --brand-primary-hover: #5C6D54;
+  --brand-secondary: #C47A5A;
+  --brand-warm: #C5A15A;
+  --success: #526B49;
+  --danger: #A84E3A;
+  --warning: #8A6B2D;
+  --radius: 0.9rem;
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--background); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--background); }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+::selection { background: color-mix(in srgb, var(--brand-primary) 32%, transparent); }
+:focus-visible { outline: 2px solid var(--brand-secondary); outline-offset: 3px; }
+
+/* Adapted from Tallie Dashboard (Watermelon UI), licensed under MIT. */
+.tallie-shell {
+  --background: #F5F3EC;
+  --foreground: var(--text-primary);
+  --card: var(--surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-soft);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--danger);
+  --border: var(--border);
+  --input: var(--border);
+  --ring: var(--brand-secondary);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-secondary);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-soft);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border);
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.tallie-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.tallie-soft-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-elevated);
+}
+.font-financial { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.font-editorial { font-family: var(--font-serif); }
+.app-content { min-width: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-soft { transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease; }
+  .motion-soft:hover { transform: translateY(-1px); }
+}
+/* Compact, high-contrast Leaflet stop markers using the TripSplit palette. */
+.tripsplit-map-marker { background: transparent; border: 0; }
+.tripsplit-map-marker__pin {
+  display: grid; width: 30px; height: 30px; place-items: center; border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #c47a5a; color: #fff;
+  box-shadow: 0 1px 5px rgb(41 45 39 / 35%); font: 700 12px/1 Geist, sans-serif;
+}
+.tripsplit-map-marker__pin b { transform: rotate(45deg); }
+.tripsplit-map-marker__pin--endpoint { background: #6f8065; }
+.tripsplit-map-marker__pin--selected { outline: 3px solid #c5a15a; outline-offset: 2px; }

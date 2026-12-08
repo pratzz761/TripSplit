@@ -1,0 +1,11 @@
+project_id = "tripsplit-local"
+
+[functions.route-estimates]
+verify_jwt = true
+
+[functions.trip-ai]
+verify_jwt = true
+import_map = "./functions/deno.json"
+
+[db]
+major_version = 15
